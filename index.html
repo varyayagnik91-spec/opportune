@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opportune</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h2>Opportune</h2>
+    <button data-page="dashboard">Dashboard</button>
+    <button data-page="opportunities">My Opportunities</button>
+    <button data-page="calendar">Calendar</button>
+    <button id="theme">Light / dark</button>
+    <button id="export">Download backup</button>
+    <label class="file">Restore backup<input type="file" id="import" accept=".json" hidden></label>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Hello Varya ✨</h1>
+      <button class="primary" id="add">+ Add opportunity</button>
+    </header>
+
+    <section id="dashboard" class="page">
+      <div id="next"></div>
+      <div id="stats" class="stats"></div>
+      <h3>Due soon</h3>
+      <div id="soon" class="grid"></div>
+    </section>
+
+    <section id="opportunities" class="page" hidden>
+      <div class="filters">
+        <input id="search" placeholder="Search name or notes">
+        <select id="fCategory"></select>
+        <select id="fStatus"></select>
+        <select id="fEligible"></select>
+        <select id="fDue">
+          <option value="">Any deadline</option>
+          <option value="7">Next 7 days</option>
+          <option value="30">Next 30 days</option>
+          <option value="past">Overdue</option>
+        </select>
+      </div>
+      <div id="list" class="grid"></div>
+    </section>
+
+    <section id="calendar" class="page" hidden>
+      <div class="monthbar">
+        <button id="prev">Previous</button>
+        <h3 id="month"></h3>
+        <button id="nextMonth">Next</button>
+      </div>
+      <div id="days" class="days"></div>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog">
+      <h3 id="formTitle"></h3>
+      <label>Name<input name="name" required></label>
+      <label>Category<select name="category"></select></label>
+      <label>Deadline<input name="deadline" type="date" required></label>
+      <label>Status<select name="status"></select></label>
+      <label>Am I eligible?<select name="eligible"></select></label>
+      <label>Official link<input name="link" type="url" placeholder="https://"></label>
+      <label>Checklist (one task per line)<textarea name="checklist" rows="3"></textarea></label>
+      <label>Notes and eligibility rules<textarea name="notes" rows="3"></textarea></label>
+      <div class="row">
+        <button class="primary">Save opportunity</button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
